@@ -9221,6 +9221,86 @@ h6,
   list-style-type: none;
 }
 
+.value-card {
+  padding: 40px 32px;
+  border: 1px solid #E6DACA;
+  border-top: 3px solid #9C5A2B;
+  background: #f9f6f1;
+}
+
+.value-card-dark {
+  border-color: #241813;
+  border-top-color: #D39B6D;
+  background: #241813;
+  color: rgba(245, 239, 230, 0.85);
+}
+.value-card-dark h2 {
+  color: #F5EFE6;
+}
+
+.value-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 20px;
+  border-radius: 52px;
+  font-size: 20px;
+  color: #fff;
+  background: #9C5A2B;
+}
+
+.unit-section {
+  padding: 24px 0 48px;
+}
+
+.unit-image {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+}
+
+@media (max-width: 767.98px) {
+  .unit-image {
+    height: 280px;
+  }
+}
+.contact-map {
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  border: 0;
+}
+
+.form-notice {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding: 16px 20px;
+  border-left: 4px solid;
+  background: #fff;
+  color: #241813;
+}
+.form-notice i {
+  margin-right: 14px;
+  font-size: 22px;
+}
+
+.form-notice-success {
+  border-color: #9C5A2B;
+}
+.form-notice-success i {
+  color: #9C5A2B;
+}
+
+.form-notice-error {
+  border-color: #dc3545;
+}
+.form-notice-error i {
+  color: #dc3545;
+}
+
 .reservation,
 .page-header,
 .offer {
