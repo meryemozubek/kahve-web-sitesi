@@ -104,7 +104,36 @@
             '</div>';
     }
 
+    // Yönetim panelinde değiştirilen iletişim bilgileri footer'a da yansır
+    function contactInfo() {
+        var info = {
+            adres: 'Yahyakaptan Mah. Şehit Ali İhsan Çakmak Sok. No:24, İzmit / Kocaeli',
+            telefon: '+90 (262) 311 45 60',
+            email: 'merhaba@vesperacoffee.com.tr'
+        };
+        try {
+            var saved = JSON.parse(window.localStorage.getItem('kahve_sayfalar')) || {};
+            Object.keys(info).forEach(function (field) {
+                if (typeof saved[field] === 'string' && saved[field].trim()) {
+                    info[field] = saved[field];
+                }
+            });
+        } catch (e) {
+            return info;
+        }
+        return info;
+    }
+
+    function escapeHtml(text) {
+        return String(text).replace(/[&<>"']/g, function (c) {
+            return '&#' + c.charCodeAt(0) + ';';
+        });
+    }
+
     function footerHtml() {
+        var info = contactInfo();
+        var tel = info.telefon.replace(/[^\d+]/g, '');
+
         var quickLinks = FOOTER_LINKS.map(function (link) {
             return '<li class="mb-1"><a href="' + link.href + '">' + link.label + '</a></li>';
         }).join('');
@@ -128,10 +157,10 @@
             '<div class="col-lg-4 col-md-6 mb-5">' +
             '<h2 class="footer-title">İletişim</h2>' +
             '<p class="d-flex"><i class="fa fa-map-marker-alt mt-2 mr-3" aria-hidden="true"></i>' +
-            '<span>Yahyakaptan Mah. Şehit Ali İhsan Çakmak Sok. No:24, İzmit / Kocaeli</span></p>' +
-            '<p><i class="fa fa-phone-alt mr-3" aria-hidden="true"></i><a href="tel:+902623114560">+90 (262) 311 45 60</a></p>' +
+            '<span>' + escapeHtml(info.adres) + '</span></p>' +
+            '<p><i class="fa fa-phone-alt mr-3" aria-hidden="true"></i><a href="tel:' + tel + '">' + escapeHtml(info.telefon) + '</a></p>' +
             '<p class="m-0"><i class="fa fa-envelope mr-3" aria-hidden="true"></i>' +
-            '<a href="mailto:merhaba@vesperacoffee.com.tr">merhaba@vesperacoffee.com.tr</a></p>' +
+            '<a href="mailto:' + escapeHtml(info.email) + '">' + escapeHtml(info.email) + '</a></p>' +
             '</div>' +
 
             '<div class="col-lg-4 col-md-12 mb-5">' +
@@ -164,6 +193,14 @@
 
     mount('site-header', headerHtml());
     mount('site-footer', footerHtml());
+
+    // Yönetim paneli kaydettikten sonra footer'ı yeniler
+    window.addEventListener('kahve:sayfalar', function () {
+        var footer = document.querySelector('footer.footer');
+        if (footer) {
+            footer.outerHTML = footerHtml();
+        }
+    });
 
     // Aynı sayfada #bölüm bağlantısına tıklanınca aktif menü öğesi güncellensin
     window.addEventListener('hashchange', renderHeader);
