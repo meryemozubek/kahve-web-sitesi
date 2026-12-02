@@ -9310,6 +9310,173 @@ h6,
   background-size: cover;
 }
 
+/********** Yönetim Paneli ************/
+.admin-tabs .nav-link {
+  font-family: "DM Mono", monospace;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  color: #241813;
+}
+.admin-tabs .nav-link.active {
+  border-color: #E6DACA #E6DACA #F5EFE6;
+  border-top: 2px solid #9C5A2B;
+  background: #F5EFE6;
+  color: #9C5A2B;
+}
+
+.admin-card {
+  padding: 24px;
+  border: 1px solid #E6DACA;
+  background: #f9f6f1;
+}
+
+.admin-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  padding: 16px;
+}
+
+.admin-thumb {
+  flex-shrink: 0;
+  width: 80px;
+  height: 80px;
+  margin-right: 16px;
+  object-fit: cover;
+}
+
+.admin-item-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-clamp {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.image-preview {
+  display: block;
+  max-width: 100%;
+  max-height: 180px;
+  margin-top: 12px;
+  border: 1px solid #E6DACA;
+}
+
+.message-table {
+  min-width: 760px;
+}
+.message-table .message-content {
+  min-width: 240px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.message-table .message-unread {
+  background: #fff;
+}
+
+.toast-stack {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1080;
+  width: 340px;
+  max-width: calc(100% - 40px);
+}
+
+.admin-toast {
+  box-shadow: 0 8px 24px rgba(24, 21, 20, 0.2);
+}
+
+.admin-card.is-editing {
+  border-color: #9C5A2B;
+  border-top: 3px solid #9C5A2B;
+}
+
+/********** İstatistikler ************/
+.stat-card {
+  height: 100%;
+  padding: 28px 20px;
+  border-bottom: 3px solid #9C5A2B;
+  background: #241813;
+  color: rgba(245, 239, 230, 0.75);
+  text-align: center;
+  transition: transform 0.3s, border-color 0.3s;
+}
+.stat-card:hover {
+  border-color: #D39B6D;
+  transform: translateY(-6px);
+}
+.stat-card p {
+  margin: 0;
+}
+.stat-card .stat-icon {
+  margin-bottom: 14px;
+  font-size: 26px;
+  color: #D39B6D;
+}
+.stat-card .stat-value {
+  font-family: "Oswald", sans-serif;
+  font-size: 2.5rem;
+  line-height: 1.2;
+  color: #F5EFE6;
+}
+.stat-card .stat-value small {
+  font-size: 1.1rem;
+}
+.stat-card .stat-label {
+  margin: 6px 0 8px;
+  font-size: 1rem;
+  text-transform: uppercase;
+  color: #F5EFE6;
+}
+.stat-card .stat-source {
+  font-size: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-card {
+    transition: none;
+  }
+  .stat-card:hover {
+    transform: none;
+  }
+}
+.chart-card {
+  height: 100%;
+  margin: 0;
+  padding: 24px;
+  border: 1px solid #E6DACA;
+  background: #f9f6f1;
+}
+
+.chart-box {
+  position: relative;
+  height: 320px;
+  margin-top: 16px;
+}
+
+.chart-empty {
+  padding-top: 130px;
+  text-align: center;
+}
+
+.chart-note {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed #d6c2a7;
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+.chart-data summary {
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #9C5A2B;
+}
+
 /* Koyu zeminlerde okunabilirlik için açık bakır */
 .reservation .text-primary,
 .page-header .text-primary,

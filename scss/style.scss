@@ -400,6 +400,185 @@ h6,
     background-size: cover;
 }
 
+/********** Yönetim Paneli ************/
+.admin-tabs .nav-link {
+    font-family: $font-family-monospace;
+    font-size: .82rem;
+    text-transform: uppercase;
+    color: $espresso;
+
+    &.active {
+        border-color: $beige $beige $cream;
+        border-top: 2px solid $copper;
+        background: $cream;
+        color: $copper;
+    }
+}
+
+.admin-card {
+    padding: 24px;
+    border: 1px solid $beige;
+    background: lighten($cream, 3%);
+}
+
+.admin-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    padding: 16px;
+}
+
+.admin-thumb {
+    flex-shrink: 0;
+    width: 80px;
+    height: 80px;
+    margin-right: 16px;
+    object-fit: cover;
+}
+
+.admin-item-body {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.admin-clamp {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.image-preview {
+    display: block;
+    max-width: 100%;
+    max-height: 180px;
+    margin-top: 12px;
+    border: 1px solid $beige;
+}
+
+.message-table {
+    min-width: 760px;
+
+    .message-content {
+        min-width: 240px;
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+    }
+
+    .message-unread {
+        background: $white;
+    }
+}
+
+.toast-stack {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1080;
+    width: 340px;
+    max-width: calc(100% - 40px);
+}
+
+.admin-toast {
+    box-shadow: 0 8px 24px rgba($anthracite, .2);
+}
+
+.admin-card.is-editing {
+    border-color: $copper;
+    border-top: 3px solid $copper;
+}
+
+/********** İstatistikler ************/
+.stat-card {
+    height: 100%;
+    padding: 28px 20px;
+    border-bottom: 3px solid $copper;
+    background: $espresso;
+    color: rgba($cream, .75);
+    text-align: center;
+    transition: transform .3s, border-color .3s;
+
+    &:hover {
+        border-color: $copper-light;
+        transform: translateY(-6px);
+    }
+
+    p {
+        margin: 0;
+    }
+
+    .stat-icon {
+        margin-bottom: 14px;
+        font-size: 26px;
+        color: $copper-light;
+    }
+
+    .stat-value {
+        font-family: $headings-font-family;
+        font-size: 2.5rem;
+        line-height: 1.2;
+        color: $cream;
+
+        small {
+            font-size: 1.1rem;
+        }
+    }
+
+    .stat-label {
+        margin: 6px 0 8px;
+        font-size: 1rem;
+        text-transform: uppercase;
+        color: $cream;
+    }
+
+    .stat-source {
+        font-size: .75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stat-card {
+        transition: none;
+
+        &:hover {
+            transform: none;
+        }
+    }
+}
+
+.chart-card {
+    height: 100%;
+    margin: 0;
+    padding: 24px;
+    border: 1px solid $beige;
+    background: lighten($cream, 3%);
+}
+
+.chart-box {
+    position: relative;
+    height: 320px;
+    margin-top: 16px;
+}
+
+.chart-empty {
+    padding-top: 130px;
+    text-align: center;
+}
+
+.chart-note {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed darken($beige, 10%);
+    font-size: .8rem;
+    font-style: italic;
+}
+
+.chart-data summary {
+    cursor: pointer;
+    font-size: .85rem;
+    color: $copper;
+}
+
 /* Koyu zeminlerde okunabilirlik için açık bakır */
 .reservation,
 .page-header,
