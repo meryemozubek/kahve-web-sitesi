@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8">
+    <title>Yönetim Paneli | Vespera Coffee Roasters</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="noindex" name="robots">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/style.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navbar (js/layout.js) -->
+    <div id="site-header"></div>
+
+
+    <!-- Page Header Start -->
+    <div class="container-fluid page-header mb-5 position-relative">
+        <div class="d-flex flex-column align-items-center justify-content-center text-center pt-0 pt-lg-5" style="min-height: 300px">
+            <h1 class="display-4 mb-3 mt-0 mt-lg-5 text-white text-uppercase">Yönetim Paneli</h1>
+            <p class="text-white mb-0">İçerik yönetimi demosu</p>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+
+    <!-- Panel Start -->
+    <main class="container admin-panel pb-5">
+        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-4">
+            <p class="mb-3 mb-md-0 mr-md-4">
+                Bu panel bir ders projesi demosudur: kullanıcı girişi yoktur ve veriler yalnızca bu tarayıcıda (localStorage) saklanır.
+            </p>
+            <button type="button" class="btn btn-outline-secondary flex-shrink-0" id="resetButton">
+                <i class="fa fa-undo mr-2" aria-hidden="true"></i>Demo Verilerine Sıfırla
+            </button>
+        </div>
+
+        <ul class="nav nav-tabs admin-tabs mb-4" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link active" id="tab-duyurular" data-toggle="tab" href="#panel-duyurular" role="tab" aria-controls="panel-duyurular" aria-selected="true">
+                    Duyurular <span class="badge badge-secondary" id="countDuyurular">0</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="tab-urunler" data-toggle="tab" href="#panel-urunler" role="tab" aria-controls="panel-urunler" aria-selected="false">
+                    Ürünler <span class="badge badge-secondary" id="countUrunler">0</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="tab-sayfalar" data-toggle="tab" href="#panel-sayfalar" role="tab" aria-controls="panel-sayfalar" aria-selected="false">
+                    Sayfa İçerikleri
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="tab-mesajlar" data-toggle="tab" href="#panel-mesajlar" role="tab" aria-controls="panel-mesajlar" aria-selected="false">
+                    Mesajlar <span class="badge badge-primary" id="countMesajlar" title="Okunmamış mesaj">0</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+            <!-- Duyurular -->
+            <section class="tab-pane fade show active" id="panel-duyurular" role="tabpanel" aria-labelledby="tab-duyurular">
+                <div class="row">
+                    <div class="col-lg-5 mb-4">
+                        <form class="admin-card" id="duyuruForm" novalidate>
+                            <h2 class="h4 mb-3" data-form-title>Yeni Duyuru</h2>
+                            <div class="form-group">
+                                <label for="duyuruBaslik">Başlık *</label>
+                                <input type="text" class="form-control" id="duyuruBaslik" name="baslik" maxlength="120" required>
+                                <div class="invalid-feedback">Başlık zorunludur.</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="duyuruIcerik">İçerik *</label>
+                                <textarea class="form-control" id="duyuruIcerik" name="icerik" rows="5" maxlength="3000" required></textarea>
+                                <div class="invalid-feedback">İçerik zorunludur.</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="duyuruTarih">Tarih *</label>
+                                <input type="date" class="form-control" id="duyuruTarih" name="tarih" required>
+                                <div class="invalid-feedback">Tarih seçin.</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="duyuruGorsel">Resim (JPG, PNG, WebP · en fazla 5 MB)</label>
+                                <input type="file" class="form-control-file" id="duyuruGorsel" name="gorsel" accept=".jpg,.jpeg,.png,.webp">
+                                <img class="image-preview d-none" id="duyuruOnizleme" alt="Duyuru resmi önizlemesi">
+                                <div class="custom-control custom-checkbox mt-2 d-none" id="duyuruGorselKaldirKutu">
+                                    <input type="checkbox" class="custom-control-input" id="duyuruGorselKaldir" name="gorselKaldir">
+                                    <label class="custom-control-label small" for="duyuruGorselKaldir">Kayıtlı resmi kaldır</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="duyuruPdf">PDF dosyası (en fazla 5 MB)</label>
+                                <input type="file" class="form-control-file" id="duyuruPdf" name="pdf" accept=".pdf">
+                                <div class="current-file mt-2 d-none" id="duyuruPdfMevcut">
+                                    <span class="d-block small">Kayıtlı dosya: <strong class="text-break" data-file-name></strong></span>
+                                    <div class="custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input" id="duyuruPdfMevcutKaldir" name="pdfKaldir">
+                                        <label class="custom-control-label small" for="duyuruPdfMevcutKaldir">PDF'i kaldır</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="duyuruWord">Word dosyası (en fazla 5 MB)</label>
+                                <input type="file" class="form-control-file" id="duyuruWord" name="word" accept=".doc,.docx">
+                                <div class="current-file mt-2 d-none" id="duyuruWordMevcut">
+                                    <span class="d-block small">Kayıtlı dosya: <strong class="text-break" data-file-name></strong></span>
+                                    <div class="custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input" id="duyuruWordMevcutKaldir" name="wordKaldir">
+                                        <label class="custom-control-label small" for="duyuruWordMevcutKaldir">Word dosyasını kaldır</label>
+                                    </div>
+                                </div>
+                                <small class="form-text text-muted">Tarayıcı depolama sınırı nedeniyle PDF ve Word dosyalarının yalnızca adı kaydedilir.</small>
+                            </div>
+                            <button type="submit" class="btn btn-primary px-4">Duyuru Ekle</button>
+                            <button type="button" class="btn btn-outline-secondary px-4 ml-2 d-none" data-cancel>Vazgeç</button>
+                        </form>
+                    </div>
+                    <div class="col-lg-7">
+                        <h2 class="h4 mb-3">Yayındaki Duyurular</h2>
+                        <ul class="list-unstyled" id="duyuruListesi"></ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ürünler -->
+            <section class="tab-pane fade" id="panel-urunler" role="tabpanel" aria-labelledby="tab-urunler">
+                <div class="row">
+                    <div class="col-lg-5 mb-4">
+                        <form class="admin-card" id="urunForm" novalidate>
+                            <h2 class="h4 mb-3" data-form-title>Yeni Ürün</h2>
+                            <div class="form-group">
+                                <label for="urunAd">Ürün adı *</label>
+                                <input type="text" class="form-control" id="urunAd" name="ad" maxlength="80" required>
+                                <div class="invalid-feedback">Ürün adı zorunludur.</div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group col-sm-7">
+                                    <label for="urunKategori">Kategori *</label>
+                                    <select class="custom-select" id="urunKategori" name="kategori" required>
+                                        <option value="">Seçin</option>
+                                    </select>
+                                    <div class="invalid-feedback">Kategori seçin.</div>
+                                </div>
+                                <div class="form-group col-sm-5">
+                                    <label for="urunFiyat">Fiyat (TL) *</label>
+                                    <input type="number" class="form-control" id="urunFiyat" name="fiyat" min="0.01" max="1000000" step="0.01" required>
+                                    <div class="invalid-feedback">Geçerli bir fiyat yazın.</div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="urunAciklama">Açıklama *</label>
+                                <textarea class="form-control" id="urunAciklama" name="aciklama" rows="3" maxlength="1000" required></textarea>
+                                <div class="invalid-feedback">Açıklama zorunludur.</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="urunOzellikler">Özellikler * (her satıra bir özellik)</label>
+                                <textarea class="form-control" id="urunOzellikler" name="ozellikler" rows="3" maxlength="1000" required></textarea>
+                                <div class="invalid-feedback">En az bir özellik yazın.</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="urunGorsel">Görsel * (JPG, PNG, WebP · en fazla 5 MB)</label>
+                                <input type="file" class="form-control-file" id="urunGorsel" name="gorsel" accept=".jpg,.jpeg,.png,.webp" required>
+                                <div class="invalid-feedback">Bir görsel seçin.</div>
+                                <img class="image-preview d-none" id="urunOnizleme" alt="Ürün görseli önizlemesi">
+                            </div>
+                            <button type="submit" class="btn btn-primary px-4">Ürün Ekle</button>
+                            <button type="button" class="btn btn-outline-secondary px-4 ml-2 d-none" data-cancel>Vazgeç</button>
+                        </form>
+                    </div>
+                    <div class="col-lg-7">
+                        <h2 class="h4 mb-3">Kayıtlı Ürünler</h2>
+                        <ul class="list-unstyled" id="urunListesi"></ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sayfa içerikleri -->
+            <section class="tab-pane fade" id="panel-sayfalar" role="tabpanel" aria-labelledby="tab-sayfalar">
+                <form class="admin-card" id="sayfaForm" novalidate>
+                    <h2 class="h4 mb-3">Sayfa İçerikleri</h2>
+                    <div class="form-group">
+                        <label for="sayfaHakkimizda">Hakkımızda (paragrafları boş satırla ayırın)</label>
+                        <textarea class="form-control" id="sayfaHakkimizda" name="hakkimizda" rows="6" maxlength="3000" required></textarea>
+                        <div class="invalid-feedback">Bu alan zorunludur.</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="sayfaMisyon">Misyon</label>
+                            <textarea class="form-control" id="sayfaMisyon" name="misyon" rows="5" maxlength="1500" required></textarea>
+                            <div class="invalid-feedback">Bu alan zorunludur.</div>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="sayfaVizyon">Vizyon</label>
+                            <textarea class="form-control" id="sayfaVizyon" name="vizyon" rows="5" maxlength="1500" required></textarea>
+                            <div class="invalid-feedback">Bu alan zorunludur.</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="sayfaAdres">Adres</label>
+                        <input type="text" class="form-control" id="sayfaAdres" name="adres" maxlength="250" required>
+                        <div class="invalid-feedback">Bu alan zorunludur.</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="sayfaTelefon">Telefon</label>
+                            <input type="tel" class="form-control" id="sayfaTelefon" name="telefon" maxlength="30" required>
+                            <div class="invalid-feedback">Geçerli bir telefon numarası yazın.</div>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="sayfaEmail">E-posta</label>
+                            <input type="email" class="form-control" id="sayfaEmail" name="email" maxlength="120" required>
+                            <div class="invalid-feedback">Geçerli bir e-posta adresi yazın.</div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary px-4">Değişiklikleri Kaydet</button>
+                </form>
+            </section>
+
+            <!-- Mesajlar -->
+            <section class="tab-pane fade" id="panel-mesajlar" role="tabpanel" aria-labelledby="tab-mesajlar">
+                <h2 class="h4 mb-3">Gelen Şikayet ve Öneriler</h2>
+                <div class="table-responsive">
+                    <table class="table message-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Durum</th>
+                                <th scope="col">Tarih</th>
+                                <th scope="col">Gönderen</th>
+                                <th scope="col">Mesaj</th>
+                                <th scope="col">İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mesajListesi"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+    <!-- Panel End -->
+
+
+    <!-- Onay penceresi -->
+    <div class="modal fade" id="confirmModal" tabindex="-1" role="dialog" aria-labelledby="confirmTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="confirmTitle">Onay</h2>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Kapat"><span aria-hidden="true">&times;</span></button>
+                </div>
+                <div class="modal-body" id="confirmText"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Vazgeç</button>
+                    <button type="button" class="btn btn-primary" id="confirmButton">Onayla</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bildirimler -->
+    <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+
+    <!-- Footer (js/layout.js) -->
+    <div id="site-footer"></div>
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top" aria-label="Yukarı çık"><i class="fa fa-angle-double-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/tempusdominus/js/moment.min.js"></script>
+    <script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+
+    <!-- Ortak Navbar ve Footer -->
+    <script src="js/layout.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+
+    <!-- Veri katmanı ve panel -->
+    <script src="js/data.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>
