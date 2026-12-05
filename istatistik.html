@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8">
+    <title>Sayılarla Kahve | Vespera Coffee Roasters</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Vespera Coffee Roasters istatistikleri: ürün dağılımı, aylık kavrum miktarı, şube ve müşteri memnuniyeti grafikleri." name="description">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/style.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navbar (js/layout.js) -->
+    <div id="site-header"></div>
+
+
+    <!-- Page Header Start -->
+    <div class="container-fluid page-header mb-5 position-relative">
+        <div class="d-flex flex-column align-items-center justify-content-center text-center pt-0 pt-lg-5" style="min-height: 300px">
+            <h1 class="display-4 mb-3 mt-0 mt-lg-5 text-white text-uppercase">Sayılarla Kahve</h1>
+            <p class="text-white mb-0">Kavrumdan fincana Vespera’nın rakamları</p>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+
+    <main class="container pb-5">
+        <!-- Özet kartları -->
+        <section aria-label="Özet istatistikler">
+            <div class="row">
+                <div class="col-lg-3 col-sm-6 mb-4">
+                    <div class="stat-card">
+                        <i class="fa fa-fire stat-icon" aria-hidden="true"></i>
+                        <p class="stat-value"><span id="statKavrum">0</span> <small>kg</small></p>
+                        <h2 class="stat-label">Yıllık Kavrum</h2>
+                        <p class="stat-source">Örnek veri · 2025</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-sm-6 mb-4">
+                    <div class="stat-card">
+                        <i class="fa fa-seedling stat-icon" aria-hidden="true"></i>
+                        <p class="stat-value"><span id="statCesit">0</span></p>
+                        <h2 class="stat-label">Aktif Çekirdek Çeşidi</h2>
+                        <p class="stat-source">Canlı veri · ürün kayıtları</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-sm-6 mb-4">
+                    <div class="stat-card">
+                        <i class="fa fa-handshake stat-icon" aria-hidden="true"></i>
+                        <p class="stat-value"><span id="statOrtak">0</span></p>
+                        <h2 class="stat-label">Kurumsal İş Ortağı</h2>
+                        <p class="stat-source">Örnek veri · 2025</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-sm-6 mb-4">
+                    <div class="stat-card">
+                        <i class="fa fa-smile stat-icon" aria-hidden="true"></i>
+                        <p class="stat-value">%<span id="statMemnuniyet">0</span></p>
+                        <h2 class="stat-label">Müşteri Memnuniyeti</h2>
+                        <p class="stat-source">Örnek veri · 2025</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="form-notice form-notice-error d-none mt-3" id="chartError" role="alert">
+            <i class="fa fa-exclamation-circle" aria-hidden="true"></i>
+            <span>Grafik kütüphanesi yüklenemedi. İnternet bağlantınızı kontrol edin; veriler aşağıdaki tablolarda görülebilir.</span>
+        </div>
+
+
+        <!-- Canlı ürün verileri -->
+        <section aria-labelledby="canliBaslik">
+            <h2 class="h3 text-uppercase mt-4 mb-4" id="canliBaslik">Ürün Koleksiyonumuz</h2>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <figure class="chart-card">
+                        <h3 class="h5">Kategorilere Göre Ürün Dağılımı</h3>
+                        <div class="chart-box">
+                            <canvas id="kategoriChart" role="img" aria-label="Kategorilere göre ürün sayısı halka grafiği. Değerler grafiğin altındaki tabloda yer alır."></canvas>
+                            <p class="chart-empty d-none">Henüz ürün kaydı yok.</p>
+                        </div>
+                        <figcaption class="chart-note">Canlı veri: yönetim panelindeki ürün kayıtlarından hesaplanır.</figcaption>
+                        <details class="chart-data">
+                            <summary>Veri tablosu</summary>
+                            <table class="table table-sm mt-2 mb-0" id="kategoriTablo"></table>
+                        </details>
+                    </figure>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <figure class="chart-card">
+                        <h3 class="h5">Kategorilere Göre Ortalama Fiyat (TL)</h3>
+                        <div class="chart-box">
+                            <canvas id="fiyatChart" role="img" aria-label="Kategorilere göre ortalama ürün fiyatı çubuk grafiği. Değerler grafiğin altındaki tabloda yer alır."></canvas>
+                            <p class="chart-empty d-none">Henüz ürün kaydı yok.</p>
+                        </div>
+                        <figcaption class="chart-note">Canlı veri: yönetim panelindeki ürün fiyatlarından hesaplanır.</figcaption>
+                        <details class="chart-data">
+                            <summary>Veri tablosu</summary>
+                            <table class="table table-sm mt-2 mb-0" id="fiyatTablo"></table>
+                        </details>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Örnek sektör verileri -->
+        <section aria-labelledby="sektorBaslik">
+            <h2 class="h3 text-uppercase mt-4 mb-4" id="sektorBaslik">Üretim ve Büyüme</h2>
+            <div class="row">
+                <div class="col-12 mb-4">
+                    <figure class="chart-card">
+                        <h3 class="h5">Aylık Kavrulan Kahve Miktarı (kg) · 2025</h3>
+                        <div class="chart-box">
+                            <canvas id="kavrumChart" role="img" aria-label="2025 yılında ay ay kavrulan kahve miktarı çubuk grafiği. Değerler grafiğin altındaki tabloda yer alır."></canvas>
+                        </div>
+                        <figcaption class="chart-note">Örnek sektör verileri: ders projesi için hazırlanmıştır, gerçek ölçüm değildir.</figcaption>
+                        <details class="chart-data">
+                            <summary>Veri tablosu</summary>
+                            <table class="table table-sm mt-2 mb-0" id="kavrumTablo"></table>
+                        </details>
+                    </figure>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <figure class="chart-card">
+                        <h3 class="h5">Müşteri Memnuniyeti Trendi (%)</h3>
+                        <div class="chart-box">
+                            <canvas id="memnuniyetChart" role="img" aria-label="2021-2025 yılları müşteri memnuniyeti çizgi grafiği. Değerler grafiğin altındaki tabloda yer alır."></canvas>
+                        </div>
+                        <figcaption class="chart-note">Örnek sektör verileri: ders projesi için hazırlanmıştır, gerçek ölçüm değildir.</figcaption>
+                        <details class="chart-data">
+                            <summary>Veri tablosu</summary>
+                            <table class="table table-sm mt-2 mb-0" id="memnuniyetTablo"></table>
+                        </details>
+                    </figure>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <figure class="chart-card">
+                        <h3 class="h5">Yıllara Göre Şube Sayısı</h3>
+                        <div class="chart-box">
+                            <canvas id="subeChart" role="img" aria-label="2021-2025 yılları şube sayısı çubuk grafiği. Değerler grafiğin altındaki tabloda yer alır."></canvas>
+                        </div>
+                        <figcaption class="chart-note">Örnek sektör verileri: ders projesi için hazırlanmıştır, gerçek ölçüm değildir.</figcaption>
+                        <details class="chart-data">
+                            <summary>Veri tablosu</summary>
+                            <table class="table table-sm mt-2 mb-0" id="subeTablo"></table>
+                        </details>
+                    </figure>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- Footer (js/layout.js) -->
+    <div id="site-footer"></div>
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top" aria-label="Yukarı çık"><i class="fa fa-angle-double-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/tempusdominus/js/moment.min.js"></script>
+    <script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- Ortak Navbar ve Footer -->
+    <script src="js/layout.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+
+    <!-- Veri katmanı ve grafikler -->
+    <script src="js/data.js"></script>
+    <script src="js/istatistik.js"></script>
+</body>
+
+</html>
