@@ -82,6 +82,6 @@
 
         form.reset();
         showNotice('success', 'fa-check-circle',
-            'Mesajınız müşteri ilişkileri temsilcimize e-posta olarak iletildi');
+            'Mesajınız alındı ve müşteri ilişkileri temsilcimize iletilmek üzere kaydedildi. Teşekkür ederiz.');
     });
 })();
