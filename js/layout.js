@@ -15,7 +15,14 @@
 
     var MENU = [
         { label: 'Ana Sayfa', href: 'index.html' },
-        { label: 'Ürünlerimiz', href: 'menu.html' },
+        {
+            label: 'Ürünlerimiz', href: 'menu.html', children: [
+                { label: 'Sıcak Kahveler', href: 'menu.html#sicak' },
+                { label: 'Soğuk Kahveler', href: 'menu.html#soguk' },
+                { label: 'Çekirdek Kahveler', href: 'menu.html#cekirdek' },
+                { label: 'Demleme Ekipmanları', href: 'menu.html#ekipman' }
+            ]
+        },
         { label: 'Hakkımızda', href: 'about.html' },
         { label: 'Misyon-Vizyon', href: 'about.html#misyon-vizyon' },
         {
@@ -36,6 +43,13 @@
         { label: 'Duyurular', href: 'duyurular.html' },
         { label: 'İstatistikler', href: 'istatistik.html' },
         { label: 'Yönetim Paneli (Demo)', href: 'admin.html' }
+    ];
+
+    var SOCIAL = [
+        { label: 'Instagram: @mucoffee', href: 'https://www.instagram.com/mucoffee', icon: 'fab fa-instagram' },
+        // Font Awesome 5.10'da X logosu olmadığı için metin kullanılır
+        { label: 'X: @mucoffee', href: 'https://x.com/mucoffee', text: '𝕏' },
+        { label: 'LinkedIn: M&U Coffee', href: 'https://www.linkedin.com/company/mucoffee', icon: 'fab fa-linkedin-in' }
     ];
 
     // "about.html" ve "about.html#misyon-vizyon" ayrı ayrı işaretlenir
@@ -130,6 +144,13 @@
             return '<li class="mb-1"><a href="' + link.href + '">' + link.label + '</a></li>';
         }).join('');
 
+        var social = SOCIAL.map(function (s) {
+            return '<a class="btn btn-outline-light btn-lg-square social-link mr-2" href="' + s.href + '" ' +
+                'target="_blank" rel="noopener noreferrer" aria-label="' + s.label + '" title="' + s.label + '">' +
+                (s.icon ? '<i class="' + s.icon + '" aria-hidden="true"></i>' : '<span aria-hidden="true">' + s.text + '</span>') +
+                '</a>';
+        }).join('');
+
         var email = info.email ? '<p class="m-0"><i class="fa fa-envelope mr-3" aria-hidden="true"></i>' +
             '<a href="mailto:' + escapeHtml(info.email) + '">' + escapeHtml(info.email) + '</a></p>' : '';
 
@@ -139,6 +160,7 @@
             '<div class="col-lg-4 col-md-6 mb-5">' +
             '<div class="footer-brand mb-3">M&amp;U Coffee</div>' +
             '<p>M&amp;U Coffee, İzmit\'te nitelikli çekirdekleri küçük partiler hâlinde kavuran bir kahve kavurucusudur.</p>' +
+            '<div class="d-flex">' + social + '</div>' +
             '</div>' +
 
             '<div class="col-lg-4 col-md-6 mb-5">' +
@@ -156,7 +178,9 @@
 
             '</div>' +
             '<div class="footer-bottom text-center py-4 px-3">' +
-            '<p class="m-0">&copy; ' + new Date().getFullYear() + ' M&amp;U Coffee. Tüm hakları saklıdır.</p>' +
+            '<p class="mb-1">&copy; ' + new Date().getFullYear() + ' M&amp;U Coffee. Tüm hakları saklıdır.</p>' +
+            '<p class="mb-2">Site Tasarımı: Meryem Özübek &amp; Umut Kahyaoğlu</p>' +
+            '<p class="m-0 footer-credit">Şablon: <a href="https://htmlcodex.com" target="_blank" rel="noopener noreferrer">HTML Codex</a></p>' +
             '</div>' +
             '</footer>';
     }
