@@ -231,15 +231,6 @@
         });
     }
 
-    function fillPageForm() {
-        var pages = Data.getSayfalar();
-        var form = byId('sayfaForm');
-        Object.keys(pages).forEach(function (field) {
-            form.elements[field].value = pages[field];
-            markField(form.elements[field], true);
-        });
-    }
-
     function renderAll() {
         renderDuyurular();
         renderUrunler();
@@ -251,15 +242,18 @@
     function markField(field, valid) {
         field.classList.toggle('is-invalid', !valid);
         field.setAttribute('aria-invalid', String(!valid));
+        if (field.name === 'sutDurumu') {
+            byId('urunSutUyari').hidden = valid;
+        }
     }
 
     // Yalnızca boşluktan oluşan metinler de geçersiz sayılır
     function validateForm(form) {
         var firstInvalid = null;
-        Array.prototype.forEach.call(form.querySelectorAll('[required]'), function (field) {
+        Array.prototype.forEach.call(form.querySelectorAll('[required], input[type="email"]'), function (field) {
             var value = field.value.trim();
-            var valid = value !== '' && field.checkValidity();
-            if (valid && field.type === 'email') {
+            var valid = value === '' ? !field.required : field.checkValidity();
+            if (valid && value && field.type === 'email') {
                 valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
             }
             if (valid && field.type === 'tel') {
@@ -384,9 +378,30 @@
 
     var duyuruForm = byId('duyuruForm');
     var urunForm = byId('urunForm');
-    var sayfaForm = byId('sayfaForm');
     var duyuruImage = imageField('duyuruGorsel', 'duyuruOnizleme');
     var urunImage = imageField('urunGorsel', 'urunOnizleme');
+    var sutAlani = byId('urunSutAlani');
+
+    function icecekKategorisi(kategori) {
+        return kategori === 'sicak' || kategori === 'soguk';
+    }
+
+    function sutAlaniGuncelle() {
+        var gorunur = icecekKategorisi(urunForm.elements.kategori.value);
+        sutAlani.hidden = !gorunur;
+        Array.prototype.forEach.call(urunForm.elements.sutDurumu, function (secenek) {
+            secenek.disabled = !gorunur;
+            secenek.required = gorunur;
+            markField(secenek, true);
+        });
+    }
+
+    urunForm.elements.kategori.addEventListener('change', sutAlaniGuncelle);
+    sutAlani.addEventListener('change', function () {
+        Array.prototype.forEach.call(urunForm.elements.sutDurumu, function (secenek) {
+            markField(secenek, true);
+        });
+    });
 
     byId('duyuruPdf').addEventListener('change', function () {
         checkFile(this, ['pdf']);
@@ -542,61 +557,44 @@
         updated: 'Ürün güncellendi.',
         fill: function (fields, record) {
             if (!record) {
+                sutAlaniGuncelle();
                 return;
             }
             fields.ad.value = record.ad || '';
             fields.kategori.value = record.kategori || '';
             fields.fiyat.value = record.fiyat;
             fields.aciklama.value = record.aciklama || '';
-            fields.ozellikler.value = [].concat(record.ozellikler || []).join('\n');
+            var ozellikler = [].concat(record.ozellikler || []);
+            sutAlaniGuncelle();
+            if (icecekKategorisi(fields.kategori.value)) {
+                var sutDurumu = Data.getSutDurumu(ozellikler);
+                Array.prototype.forEach.call(fields.sutDurumu, function (secenek) {
+                    secenek.checked = secenek.value === sutDurumu;
+                });
+                ozellikler = ozellikler.filter(function (ozellik) { return !Data.sutEtiketi(ozellik); });
+            }
+            fields.ozellikler.value = ozellikler.join('\n');
         },
         build: function (fields, gorsel, old) {
+            var ozellikler = fields.ozellikler.value.split('\n').map(function (line) {
+                return line.trim();
+            }).filter(Boolean);
+            if (icecekKategorisi(fields.kategori.value)) {
+                ozellikler = ozellikler.filter(function (ozellik) { return !Data.sutEtiketi(ozellik); });
+                ozellikler.push(fields.sutDurumu.value);
+            }
+
             return {
                 id: old ? old.id : Date.now(),
                 ad: fields.ad.value.trim(),
                 kategori: fields.kategori.value,
                 fiyat: Number(fields.fiyat.value),
                 aciklama: fields.aciklama.value.trim(),
-                ozellikler: fields.ozellikler.value.split('\n').map(function (line) {
-                    return line.trim();
-                }).filter(Boolean),
+                ozellikler: ozellikler,
                 gorsel: gorsel || (old ? old.gorsel : ''),
                 tarih: old ? old.tarih : today()
             };
         }
-    });
-
-    sayfaForm.addEventListener('submit', function (event) {
-        event.preventDefault();
-        if (!validateForm(sayfaForm)) {
-            return;
-        }
-        var pages = {};
-        Object.keys(Data.getSayfalar()).forEach(function (field) {
-            pages[field] = sayfaForm.elements[field].value.trim();
-        });
-        if (!Data.saveSayfalar(pages)) {
-            notify(SAVE_ERROR, 'error');
-            return;
-        }
-        window.dispatchEvent(new Event('kahve:sayfalar'));
-        fillPageForm();
-        notify('Sayfa içerikleri kaydedildi.');
-    });
-
-    byId('resetButton').addEventListener('click', function () {
-        askConfirm('Eklediğiniz duyuru ve ürünler, sayfa değişiklikleri ve gelen mesajların tümü silinip demo veriler geri yüklenecek. Devam edilsin mi?', function () {
-            if (!Data.resetDemo()) {
-                notify(SAVE_ERROR, 'error');
-                return;
-            }
-            duyuruEditor.reset();
-            urunEditor.reset();
-            fillPageForm();
-            renderAll();
-            window.dispatchEvent(new Event('kahve:sayfalar'));
-            notify('Demo verileri geri yüklendi.');
-        });
     });
 
     // Başka sekmede gönderilen mesajlar listeye yansır
@@ -610,6 +608,5 @@
 
     duyuruEditor.reset();
     urunEditor.reset();
-    fillPageForm();
     renderAll();
 })(jQuery);

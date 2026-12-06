@@ -82,6 +82,6 @@
 
         form.reset();
         showNotice('success', 'fa-check-circle',
-            'Mesajınız alındı ve müşteri ilişkileri temsilcimize iletilmek üzere kaydedildi. Teşekkür ederiz.');
+            'Mesajınız demo yönetim paneline kaydedildi. Teşekkür ederiz.');
     });
 })();

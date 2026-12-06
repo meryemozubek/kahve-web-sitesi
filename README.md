@@ -1,58 +1,88 @@
-# Vespera Coffee Roasters Web Sitesi
+# M&U Coffee Web Sitesi
 
-Kocaeli Üniversitesi Bilişim Sistemleri Mühendisliği, TBL303 Web Tasarımı dersi için hazırlanmış responsive web sitesi projesidir. Kurgusal bir kahve kavurucusunun tanıtım sitesi ve içerik yönetim panelinden oluşur.
+M&U Coffee, İzmit’teki kurgusal bir kahve kavurma atölyesi için hazırlanan bir tanıtım ve ürün kataloğu sitesidir. Ziyaretçiler kahveleri ve demleme ekipmanlarını inceleyebilir, atölyenin hizmetlerini ve duyurularını okuyabilir, iletişim ve masa rezervasyonu formlarını deneyebilir.
 
-**Canlı site:** yayınlandığında buraya eklenecek
+Proje, Kocaeli Üniversitesi Teknoloji Fakültesi Bilişim Sistemleri Mühendisliği bölümünün TBL303 Web Tasarımı dersi kapsamında hazırlanmıştır.
 
-## Özellikler
-- Bootstrap 4 tabanlı, masaüstü, tablet ve mobilde uyumlu tasarım
-- Tüm sayfalarda ortak navbar ve footer (`js/layout.js`)
-- Alt menülü navigasyon: Ürünlerimiz ve Birimlerimiz
-- Hakkımızda, Misyon-Vizyon, Birimlerimiz, Müşteri Yorumları sayfaları
-- İletişim sayfası: Google Haritalar konumu ve şikayet/öneri formu
-- Yönetim paneli: ürün, duyuru, sayfa metni ve mesaj yönetimi
-- İstatistik sayfası: Chart.js ile 5 grafik
-- Ürün, duyuru ve duyuru ekleri için ortak veri katmanı (`js/data.js`)
+**Canlı site** · [meryemozubek.github.io/kahve-web-sitesi](https://meryemozubek.github.io/kahve-web-sitesi/)
+
+## Siteyi Keşfetme
+
+### Ürünler ve Duyurular
+
+Ana sayfada atölyenin hikâyesi, öne çıkan ürünler, son beş duyuru ve masa rezervasyonu formu yer alır. **Ürünlerimiz** bağlantısı doğrudan kataloğu açar. Kataloğun üstündeki bağlantılarla sıcak kahveler, soğuk kahveler, çekirdek kahveler ve demleme ekipmanları bölümlerine gidilebilir. Ürün detayında açıklama, TL cinsinden fiyat ve özellik tablosu bulunur. Sıcak ve soğuk içeceklerde süt durumu da işaretlenir.
+
+Duyurular en yeniden eskiye sıralanır. Bir başlığa tıklanınca duyurunun tarihi ve tam metni açılır. Detaydaki oklarla önceki ve sonraki duyuruya gidilebilir. **Duyurular** bağlantısı listeyi yeniden açar.
+
+### Atölye ve İletişim
+
+**Hakkımızda** sayfası M&U Coffee’nin hikâyesini, çalışma biçimini, misyonunu ve vizyonunu anlatır. **Birimlerimiz** sayfasında kavurma atölyesi, barista akademisi ve kurumsal tedarik hizmetleri tanıtılır. **İletişim** sayfasında telefon, örnek konum ve şikâyet ve öneri formu yer alır.
 
 ## Sayfalar
-| Sayfa | Dosya |
-|---|---|
-| Ana Sayfa | `index.html` |
-| Hakkımızda ve Misyon-Vizyon | `about.html` |
-| Menü / Ürünler | `menu.html` |
-| Birimlerimiz | `service.html` |
-| Müşteri Yorumları | `testimonial.html` |
-| Rezervasyon | `reservation.html` |
-| İletişim | `contact.html` |
-| İstatistik | `istatistik.html` |
-| Yönetim Paneli | `admin.html` |
 
-## Kullanılan Teknolojiler
-HTML5, CSS3 (SCSS), JavaScript, jQuery, Bootstrap 4, Font Awesome, Owl Carousel, Chart.js 4
+| Sayfa | İçerik |
+|---|---|
+| [Ana Sayfa](index.html) | Atölyenin tanıtımı, öne çıkan ürünler, son duyurular ve rezervasyon |
+| [Ürünlerimiz](menu.html) | Dört kategoride ürün kataloğu |
+| [Ürün Detayı](urun-detay.html?id=7) | Ürün açıklaması, fiyatı ve özellikleri |
+| [Hakkımızda](about.html) ve [Misyon-Vizyon](about.html#misyon-vizyon) | Marka hikâyesi ve atölyenin hedefleri |
+| [Birimlerimiz](service.html) | Kavurma, eğitim ve kurumsal tedarik |
+| [Duyurular](duyurular.html) | Duyuru listesi ve detayları |
+| [İletişim](contact.html) | İletişim bilgileri, harita ve geri bildirim formu |
+| [Rezervasyon](reservation.html) | Masa rezervasyonu formu |
+| [Sayılarla Kahve](istatistik.html) | Dört grafik ve bunlara karşılık gelen veri tabloları |
+| [Yönetim Paneli](admin.html) | Ürün, duyuru ve mesaj yönetimi |
 
 ## Çalıştırma
-Kurulum gerekmez. Projeyi indirip `index.html` dosyasını tarayıcıda açmak yeterlidir. Sayfalardaki jQuery, Bootstrap, Font Awesome, Chart.js ve yazı tipleri internetten yüklendiği için internet bağlantısı gerekir.
 
-## Yönetim Paneli Hakkında
-Bu proje sunucu tarafı kodlama içermez. Yönetim paneli (`admin.html`) bir demodur:
-- Kullanıcı girişi yoktur.
-- Veriler yalnızca kullanılan tarayıcının `localStorage` alanında saklanır.
-- İletişim formundan gelen mesajlar e-posta ile gönderilmez, panelin "Mesajlar" sekmesinde listelenir.
-- "Demo Verilerine Sıfırla" düğmesi örnek verileri geri yükler.
+Proje, paket kurulumu veya derleme gerektirmez. Python 3 kuruluysa proje dizininde aşağıdaki komutu çalıştırıp [localhost:8000](http://localhost:8000) adresini açabilirsiniz.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+jQuery, Bootstrap, Font Awesome, Chart.js ve yazı tipleri internet üzerinden yüklenir.
+
+## Formlar
+
+**Masa rezervasyonu** formu hem ana sayfada hem Rezervasyon sayfasında bulunur. Ad soyad, e-posta, tarih, saat ve kişi sayısı zorunludur. Tarih `GG.AA.YYYY` biçiminde veya sekiz rakamla girilebilir. Form takvim tarihini ve seçilen saatin geçmişte kalıp kalmadığını kontrol eder. Geçerli bilgilerle tamamlandığında alanlar temizlenir. Bu akış bir rezervasyon kaydı oluşturmaz.
+
+**Şikâyet ve öneri** formu başlık, e-posta ve mesaj alanlarını doğrular. Gönderilen mesajlar aynı tarayıcıdaki yönetim panelinin **Mesajlar** sekmesinde görünür. Form e-posta göndermez.
+
+## Yönetim Paneli
+
+- **Duyurular** sekmesinden başlık, içerik ve tarih bilgileriyle duyuru eklenebilir, düzenlenebilir ve silinebilir.
+- **Ürünler** sekmesinden kategori, fiyat, açıklama ve özellikler yönetilir. Yeni bir sıcak veya soğuk kahve eklenirken süt durumu varsayılan olarak **Sütsüz** seçilir.
+- **Mesajlar** sekmesinde iletişim formundan gelen kayıtlar görüntülenir, okundu olarak işaretlenir veya silinir.
+
+Panel, kullanıcı girişi ve sunucu tarafında veritabanı içermeyen bir ders projesi demosudur. Başlangıçta örnek ürünler ve duyurular gösterilir. Panelde yapılan değişiklikler `localStorage` üzerinden yalnızca aynı tarayıcıda ve aynı site adresinde görünür. Yerel önizlemedeki kayıtlar GitHub Pages adresine taşınmaz.
+
+## Sayılarla Kahve
+
+- **Ürün dağılımı** ve **ortalama fiyat** grafikleri, katalogdaki ürünlerden kategoriye göre hesaplanır.
+- **Aylık kavrum miktarı** ve **yıllara göre şube sayısı** grafikleri kurgusal örnek verileri gösterir.
+- Grafik değerleri her grafiğin altındaki açılır tablodan da okunabilir.
+
+## Teknik Yapı
+
+Site HTML, CSS, SCSS ve JavaScript ile hazırlanmıştır. Bootstrap 4, jQuery ve Font Awesome arayüzde, Chart.js 4 ise istatistik sayfasında kullanılır.
+
+Ortak üst menü ve alt bilgi `js/layout.js` dosyasından oluşturulur. `js/data.js`, katalog, duyuru ve mesaj kayıtlarının ortak veri katmanıdır. Ana sayfa, katalog ve ürün detayı aynı ürün verilerini kullanır. Sayfa davranışları `js/umut.js`, yönetim paneli `js/admin.js`, iletişim formu `js/contact-form.js` ve grafikler `js/istatistik.js` üzerinden çalışır.
 
 ## Klasör Yapısı
+
 ```
 css/      Stil dosyaları
 scss/     SCSS kaynak dosyaları
-js/       layout.js, data.js, admin.js, istatistik.js, contact-form.js, main.js
-img/      Görseller
+js/       Ortak arayüz, veri katmanı, formlar ve grafikler
 lib/      Üçüncü taraf kütüphaneler
-mail/     Şablonla gelen dosyalar (kullanılmıyor)
 ```
 
 ## Şablon
-KOPPEE – Coffee Shop HTML Template, HTML Codex. Lisans için `LICENSE.txt` ve `READ-ME.txt` dosyalarına bakınız.
+
+[KOPPEE](https://htmlcodex.com/coffee-shop-html-template) şablonu [HTML Codex](https://htmlcodex.com/) tarafından hazırlanmıştır. Şablon bilgileri [READ-ME.txt](READ-ME.txt), lisans koşulları [LICENSE.txt](LICENSE.txt) dosyasındadır.
 
 ## Ekip
+
 - 241307043 Meryem Özübek
 - 251307119 Umut Kahyaoğlu

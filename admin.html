@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="utf-8">
-    <title>Yönetim Paneli | Vespera Coffee Roasters</title>
+    <title>Yönetim Paneli | M&amp;U Coffee</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <meta content="noindex" name="robots">
 
@@ -16,6 +17,16 @@
 
     <!-- Customized Bootstrap Stylesheet -->
     <link href="css/style.min.css" rel="stylesheet">
+    <style>
+        #urunSutAlani .custom-control-input:checked ~ .custom-control-label::after {
+            content: "✓";
+            background-image: none;
+            color: #fff;
+            font-size: .75rem;
+            line-height: 1rem;
+            text-align: center;
+        }
+    </style>
 </head>
 
 <body>
@@ -35,15 +46,6 @@
 
     <!-- Panel Start -->
     <main class="container admin-panel pb-5">
-        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-4">
-            <p class="mb-3 mb-md-0 mr-md-4">
-                Bu panel bir ders projesi demosudur: kullanıcı girişi yoktur ve veriler yalnızca bu tarayıcıda (localStorage) saklanır.
-            </p>
-            <button type="button" class="btn btn-outline-secondary flex-shrink-0" id="resetButton">
-                <i class="fa fa-undo mr-2" aria-hidden="true"></i>Demo Verilerine Sıfırla
-            </button>
-        </div>
-
         <ul class="nav nav-tabs admin-tabs mb-4" role="tablist">
             <li class="nav-item">
                 <a class="nav-link active" id="tab-duyurular" data-toggle="tab" href="#panel-duyurular" role="tab" aria-controls="panel-duyurular" aria-selected="true">
@@ -53,11 +55,6 @@
             <li class="nav-item">
                 <a class="nav-link" id="tab-urunler" data-toggle="tab" href="#panel-urunler" role="tab" aria-controls="panel-urunler" aria-selected="false">
                     Ürünler <span class="badge badge-secondary" id="countUrunler">0</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" id="tab-sayfalar" data-toggle="tab" href="#panel-sayfalar" role="tab" aria-controls="panel-sayfalar" aria-selected="false">
-                    Sayfa İçerikleri
                 </a>
             </li>
             <li class="nav-item">
@@ -157,6 +154,18 @@
                                     <div class="invalid-feedback">Geçerli bir fiyat yazın.</div>
                                 </div>
                             </div>
+                            <fieldset class="form-group" id="urunSutAlani" hidden>
+                                <legend class="col-form-label pt-0">Süt durumu *</legend>
+                                <div class="custom-control custom-radio custom-control-inline">
+                                    <input class="custom-control-input" type="radio" id="urunSutlu" name="sutDurumu" value="Sütlü" aria-describedby="urunSutUyari" disabled>
+                                    <label class="custom-control-label" for="urunSutlu">Sütlü</label>
+                                </div>
+                                <div class="custom-control custom-radio custom-control-inline">
+                                    <input class="custom-control-input" type="radio" id="urunSutsuz" name="sutDurumu" value="Sütsüz" aria-describedby="urunSutUyari" checked disabled>
+                                    <label class="custom-control-label" for="urunSutsuz">Sütsüz</label>
+                                </div>
+                                <small class="text-danger" id="urunSutUyari" hidden>İçeceğin süt durumunu seçin.</small>
+                            </fieldset>
                             <div class="form-group">
                                 <label for="urunAciklama">Açıklama *</label>
                                 <textarea class="form-control" id="urunAciklama" name="aciklama" rows="3" maxlength="1000" required></textarea>
@@ -182,48 +191,6 @@
                         <ul class="list-unstyled" id="urunListesi"></ul>
                     </div>
                 </div>
-            </section>
-
-            <!-- Sayfa içerikleri -->
-            <section class="tab-pane fade" id="panel-sayfalar" role="tabpanel" aria-labelledby="tab-sayfalar">
-                <form class="admin-card" id="sayfaForm" novalidate>
-                    <h2 class="h4 mb-3">Sayfa İçerikleri</h2>
-                    <div class="form-group">
-                        <label for="sayfaHakkimizda">Hakkımızda (paragrafları boş satırla ayırın)</label>
-                        <textarea class="form-control" id="sayfaHakkimizda" name="hakkimizda" rows="6" maxlength="3000" required></textarea>
-                        <div class="invalid-feedback">Bu alan zorunludur.</div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group col-md-6">
-                            <label for="sayfaMisyon">Misyon</label>
-                            <textarea class="form-control" id="sayfaMisyon" name="misyon" rows="5" maxlength="1500" required></textarea>
-                            <div class="invalid-feedback">Bu alan zorunludur.</div>
-                        </div>
-                        <div class="form-group col-md-6">
-                            <label for="sayfaVizyon">Vizyon</label>
-                            <textarea class="form-control" id="sayfaVizyon" name="vizyon" rows="5" maxlength="1500" required></textarea>
-                            <div class="invalid-feedback">Bu alan zorunludur.</div>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="sayfaAdres">Adres</label>
-                        <input type="text" class="form-control" id="sayfaAdres" name="adres" maxlength="250" required>
-                        <div class="invalid-feedback">Bu alan zorunludur.</div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group col-md-6">
-                            <label for="sayfaTelefon">Telefon</label>
-                            <input type="tel" class="form-control" id="sayfaTelefon" name="telefon" maxlength="30" required>
-                            <div class="invalid-feedback">Geçerli bir telefon numarası yazın.</div>
-                        </div>
-                        <div class="form-group col-md-6">
-                            <label for="sayfaEmail">E-posta</label>
-                            <input type="email" class="form-control" id="sayfaEmail" name="email" maxlength="120" required>
-                            <div class="invalid-feedback">Geçerli bir e-posta adresi yazın.</div>
-                        </div>
-                    </div>
-                    <button type="submit" class="btn btn-primary px-4">Değişiklikleri Kaydet</button>
-                </form>
             </section>
 
             <!-- Mesajlar -->
@@ -295,8 +262,8 @@
     <script src="js/main.js"></script>
 
     <!-- Veri katmanı ve panel -->
-    <script src="js/data.js"></script>
-    <script src="js/admin.js"></script>
+    <script src="js/data.js?v=3"></script>
+    <script src="js/admin.js?v=5"></script>
 </body>
 
 </html>

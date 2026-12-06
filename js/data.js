@@ -9,9 +9,10 @@ window.KahveData = (function () {
     };
 
     var KATEGORILER = {
+        sicak: 'Sıcak Kahve',
+        soguk: 'Soğuk Kahve',
         cekirdek: 'Çekirdek Kahve',
-        ekipman: 'Demleme Ekipmanı',
-        soguk: 'Soğuk Demleme'
+        ekipman: 'Demleme Ekipmanı'
     };
 
     var DEMO_URUNLER = [
@@ -22,7 +23,7 @@ window.KahveData = (function () {
             gorsel: 'img/service-2.jpg', tarih: '2026-11-20'
         },
         {
-            id: 2, ad: 'Vespera Espresso Harmanı', kategori: 'cekirdek', fiyat: 390,
+            id: 2, ad: 'M&U Coffee Espresso Harmanı', kategori: 'cekirdek', fiyat: 390,
             aciklama: 'Sütlü ve sade içimlerde dengeli sonuç veren, yoğun gövdeli espresso harmanı.',
             ozellikler: ['250 g paket', 'Orta-koyu kavrum', 'Tadım notları: bitter çikolata, fındık, karamel'],
             gorsel: 'img/menu-1.jpg', tarih: '2026-11-12'
@@ -37,19 +38,55 @@ window.KahveData = (function () {
             id: 4, ad: 'Manuel Kahve Değirmeni', kategori: 'ekipman', fiyat: 1350,
             aciklama: 'Demleme yöntemine göre ayarlanabilen, taşınabilir el değirmeni.',
             ozellikler: ['Çelik konik bıçak', 'Kademeli öğütüm ayarı', '25 g hazne'],
-            gorsel: 'img/menu-2.jpg', tarih: '2026-10-28'
+            gorsel: 'img/manuel-kahve-degirmeni-yatay.jpg', tarih: '2026-10-28'
         },
         {
             id: 5, ad: 'Klasik Cold Brew', kategori: 'soguk', fiyat: 140,
             aciklama: 'Soğuk suda uzun sürede demlenen, yumuşak içimli şişe kahve.',
-            ozellikler: ['330 ml cam şişe', '18 saat demleme', 'Şeker ilavesiz'],
+            ozellikler: ['330 ml cam şişe', '18 saat demleme', 'Şeker ilavesiz', 'Sütsüz'],
             gorsel: 'img/menu-3.jpg', tarih: '2026-10-15'
         },
         {
             id: 6, ad: 'Portakallı Cold Brew', kategori: 'soguk', fiyat: 160,
             aciklama: 'Cold brew kahvenin portakal kabuğu aromasıyla buluştuğu ferah yorum.',
-            ozellikler: ['330 ml cam şişe', 'Portakal kabuğu ile aromalandırılmış', 'Soğuk servis edilir'],
+            ozellikler: ['330 ml cam şişe', 'Portakal kabuğu ile aromalandırılmış', 'Soğuk servis edilir', 'Sütsüz'],
             gorsel: 'img/service-4.jpg', tarih: '2026-10-02'
+        },
+        {
+            id: 7, ad: 'Filtre Kahve', kategori: 'sicak', fiyat: 110,
+            aciklama: 'Günün çekirdeğiyle demlenen, aroması belirgin ve dengeli kahve.',
+            ozellikler: ['250 ml', 'Sütsüz', 'Sıcak servis edilir'],
+            gorsel: 'img/menu-1.jpg', tarih: '2026-12-06'
+        },
+        {
+            id: 8, ad: 'Americano', kategori: 'sicak', fiyat: 115,
+            aciklama: 'Çift shot espresso ve sıcak suyla hazırlanan sade kahve.',
+            ozellikler: ['200 ml', 'Çift shot espresso', 'Sütsüz'],
+            gorsel: 'img/americano.jpg', tarih: '2026-12-06'
+        },
+        {
+            id: 9, ad: 'Espresso', kategori: 'sicak', fiyat: 95,
+            aciklama: 'Espresso harmanımızdan hazırlanan kısa, yoğun bir fincan.',
+            ozellikler: ['30 ml', 'Tek shot', 'Sütsüz'],
+            gorsel: 'img/espresso.jpg', tarih: '2026-12-06'
+        },
+        {
+            id: 10, ad: 'Cappuccino', kategori: 'sicak', fiyat: 135,
+            aciklama: 'Espresso, sıcak süt ve belirgin süt köpüğüyle hazırlanan klasik kahve.',
+            ozellikler: ['180 ml', 'Süt içerir'],
+            gorsel: 'img/menu-2.jpg', tarih: '2026-12-06'
+        },
+        {
+            id: 11, ad: 'Latte', kategori: 'sicak', fiyat: 145,
+            aciklama: 'Espresso ve sıcak sütle hazırlanan, yumuşak içimli kahve.',
+            ozellikler: ['250 ml', 'Süt içerir'],
+            gorsel: 'img/service-3.jpg', tarih: '2026-12-06'
+        },
+        {
+            id: 12, ad: 'Iced Latte', kategori: 'soguk', fiyat: 155,
+            aciklama: 'Espresso, soğuk süt ve buzla hazırlanan yumuşak içimli kahve.',
+            ozellikler: ['300 ml', 'Buzla servis edilir', 'Süt içerir'],
+            gorsel: 'img/iced-latte-yatay.jpg', tarih: '2026-12-06'
         }
     ];
 
@@ -82,12 +119,12 @@ window.KahveData = (function () {
     ];
 
     var DEMO_SAYFALAR = {
-        hakkimizda: 'Vespera Coffee Roasters, iyi bir kahvenin tesadüf olmadığı düşüncesiyle İzmit\'te yola çıktı. Amacımız, çekirdeğin yetiştiği toprağın karakterini fincana olabildiğince yalın biçimde taşımak.\n\nAdımız, akşamın ilk saatlerini anlatan “vespera” sözcüğünden geliyor: günün yavaşladığı, sohbetin ve kahvenin tadının çıkarıldığı o an.',
+        hakkimizda: 'M&U Coffee, iyi bir kahvenin tesadüf olmadığı düşüncesiyle İzmit\'te yola çıktı. Amacımız, çekirdeğin yetiştiği toprağın karakterini fincana olabildiğince yalın biçimde taşımak.\n\nAdımız Meryem ve Umut’un baş harflerinden geliyor. M&U Coffee, kahveye duyduğumuz ortak ilgiden doğdu.',
         misyon: 'Nitelikli kahveyi anlaşılır ve ulaşılabilir kılmak; üreticinin emeğine saygı duyan, izlenebilir bir tedarik anlayışıyla çalışmak ve misafirlerimize her fincanda tutarlı bir lezzet sunmak.',
         vizyon: 'Kocaeli\'den başlayarak Türkiye\'de nitelikli kahve kültürünün gelişmesine katkı sunan; şeffaflığı, ustalığı ve sürdürülebilir iş ortaklıklarıyla güven duyulan bir kahve kavurucusu olmak.',
         adres: 'Yahyakaptan Mah. Şehit Ali İhsan Çakmak Sok. No:24, İzmit / Kocaeli',
         telefon: '+90 (262) 311 45 60',
-        email: 'merhaba@vesperacoffee.com.tr'
+        email: ''
     };
 
     function copy(value) {
@@ -129,13 +166,49 @@ window.KahveData = (function () {
     }
 
     function getUrunler() {
-        return readList(KEYS.urunler, DEMO_URUNLER);
+        return readList(KEYS.urunler, DEMO_URUNLER).map(function (urun) {
+            if (urun.id === 2 && urun.ad === 'Vespera Espresso Harmanı') {
+                urun.ad = 'M&U Coffee Espresso Harmanı';
+            }
+            if (urun.id === 9 && urun.ad === 'Espresso' && urun.gorsel === 'img/service-2.jpg') {
+                urun.gorsel = 'img/espresso.jpg';
+            }
+            if (urun.id === 4 && urun.ad === 'Manuel Kahve Değirmeni' &&
+                ['img/menu-2.jpg', 'img/manuel-kahve-degirmeni.jpg'].includes(urun.gorsel)) {
+                urun.gorsel = 'img/manuel-kahve-degirmeni-yatay.jpg';
+            }
+            if (urun.id === 8 && urun.ad === 'Americano' && urun.gorsel === 'img/menu-1.jpg') {
+                urun.gorsel = 'img/americano.jpg';
+            }
+            if (urun.id === 12 && urun.ad === 'Iced Latte' && urun.gorsel === 'img/iced-latte.jpg') {
+                urun.gorsel = 'img/iced-latte-yatay.jpg';
+            }
+            return urun;
+        });
     }
 
     function getUrun(id) {
         return getUrunler().filter(function (urun) {
             return String(urun.id) === String(id);
         })[0] || null;
+    }
+
+    function sutEtiketi(ozellik) {
+        switch (String(ozellik).trim().toLocaleLowerCase('tr-TR')) {
+            case 'sütlü':
+            case 'süt içerir':
+                return 'Sütlü';
+            case 'sütsüz':
+            case 'süt içermez':
+                return 'Sütsüz';
+            default:
+                return '';
+        }
+    }
+
+    function getSutDurumu(ozellikler) {
+        var etiketler = new Set(ozellikler.map(sutEtiketi).filter(Boolean));
+        return etiketler.size === 1 ? etiketler.values().next().value : '';
     }
 
     function getDuyurular() {
@@ -151,6 +224,12 @@ window.KahveData = (function () {
                     result[field] = saved[field];
                 }
             });
+        }
+        if (result.email === 'merhaba@vesperacoffee.com.tr') {
+            result.email = '';
+        }
+        if (result.hakkimizda === 'Vespera Coffee Roasters, iyi bir kahvenin tesadüf olmadığı düşüncesiyle İzmit\'te yola çıktı. Amacımız, çekirdeğin yetiştiği toprağın karakterini fincana olabildiğince yalın biçimde taşımak.\n\nAdımız, akşamın ilk saatlerini anlatan “vespera” sözcüğünden geliyor: günün yavaşladığı, sohbetin ve kahvenin tadının çıkarıldığı o an.') {
+            result.hakkimizda = DEMO_SAYFALAR.hakkimizda;
         }
         return result;
     }
@@ -218,19 +297,18 @@ window.KahveData = (function () {
                 return;
             }
 
+            if (element.tagName === 'A' && field === 'email') {
+                element.textContent = value || 'İletişim formunu kullanın';
+                element.href = value ? 'mailto:' + value : '#feedbackForm';
+                return;
+            }
+
             element.textContent = value;
             if (element.tagName === 'A' && field === 'telefon') {
                 element.href = 'tel:' + value.replace(/[^\d+]/g, '');
             }
-            if (element.tagName === 'A' && field === 'email') {
-                element.href = 'mailto:' + value;
-            }
         });
 
-        var map = document.querySelector('[data-sayfa-harita]');
-        if (map && pages.adres !== DEMO_SAYFALAR.adres) {
-            map.src = 'https://www.google.com/maps?q=' + encodeURIComponent(pages.adres) + '&z=17&hl=tr&output=embed';
-        }
     }
 
     applyPageContent();
@@ -240,6 +318,8 @@ window.KahveData = (function () {
         KATEGORILER: KATEGORILER,
         getUrunler: getUrunler,
         getUrun: getUrun,
+        sutEtiketi: sutEtiketi,
+        getSutDurumu: getSutDurumu,
         getDuyurular: getDuyurular,
         getSayfalar: getSayfalar,
         getMesajlar: getMesajlar,

@@ -7,12 +7,11 @@
     var AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
     var KAVRUM_KG = [620, 640, 690, 710, 680, 610, 590, 630, 720, 790, 860, 940];
     var YILLAR = ['2021', '2022', '2023', '2024', '2025'];
-    var MEMNUNIYET = [86, 88, 89, 92, 94];
     var SUBE_SAYISI = [1, 1, 2, 2, 3];
     var KURUMSAL_ORTAK = 48;
 
-    // Her kategori kendi rengini korur (renk körlüğüne karşı doğrulanmış üçlü)
-    var KATEGORI_RENKLERI = { cekirdek: '#9C5A2B', ekipman: '#0F7C9C', soguk: '#D09A12' };
+    // Her kategori grafikte kendi rengini korur.
+    var KATEGORI_RENKLERI = { sicak: '#764265', cekirdek: '#9C5A2B', ekipman: '#0F7C9C', soguk: '#D09A12' };
     var ANA_RENK = '#9C5A2B';
     var YUZEY_RENGI = '#FBF9F5';
     var IZGARA_RENGI = '#E6DACA';
@@ -108,7 +107,10 @@
     function toggleEmpty(canvasId, empty) {
         var canvas = byId(canvasId);
         canvas.classList.toggle('d-none', empty);
-        canvas.parentNode.querySelector('.chart-empty').classList.toggle('d-none', !empty);
+        var message = canvas.parentNode.querySelector('.chart-empty');
+        if (message) {
+            message.classList.toggle('d-none', !empty);
+        }
     }
 
     // Grafik varsa verisini günceller, yoksa oluşturur
@@ -124,14 +126,11 @@
         charts[canvasId] = new window.Chart(byId(canvasId), config);
     }
 
-    function axisOptions(options) {
-        var settings = options || {};
+    function axisOptions() {
         return {
             x: { grid: { display: false } },
             y: {
-                beginAtZero: settings.beginAtZero !== false,
-                min: settings.min,
-                max: settings.max,
+                beginAtZero: true,
                 grid: { color: IZGARA_RENGI },
                 ticks: { precision: 0 }
             }
@@ -219,9 +218,6 @@
         fillTable('kavrumTablo', ['Ay', 'Kavrum (kg)'], AYLAR.map(function (month, i) {
             return [month, format(KAVRUM_KG[i])];
         }));
-        fillTable('memnuniyetTablo', ['Yıl', 'Memnuniyet'], YILLAR.map(function (year, i) {
-            return [year, '%' + MEMNUNIYET[i]];
-        }));
         fillTable('subeTablo', ['Yıl', 'Şube sayısı'], YILLAR.map(function (year, i) {
             return [year, String(SUBE_SAYISI[i])];
         }));
@@ -232,28 +228,6 @@
             options: baseOptions({ scales: axisOptions() })
         });
 
-        draw('memnuniyetChart', {
-            type: 'line',
-            data: {
-                labels: YILLAR,
-                datasets: [{
-                    label: 'Memnuniyet (%)',
-                    data: MEMNUNIYET,
-                    borderColor: ANA_RENK,
-                    backgroundColor: ANA_RENK,
-                    borderWidth: 2,
-                    pointRadius: 4,
-                    pointHoverRadius: 6,
-                    tension: 0.25
-                }]
-            },
-            options: baseOptions({
-                interaction: { mode: 'index', intersect: false },
-                scales: axisOptions({ beginAtZero: false, min: 80, max: 100 })
-            })
-        });
-
-        // Farklı ölçekte olduğu için şube sayısı ikinci eksen yerine ayrı grafiktedir
         draw('subeChart', {
             type: 'bar',
             data: { labels: YILLAR, datasets: [barDataset('Şube sayısı', SUBE_SAYISI, ANA_RENK)] },
@@ -271,7 +245,10 @@
         window.Chart.defaults.font.family = "'Inter', sans-serif";
         window.Chart.defaults.color = '#514640';
     } else {
-        byId('chartError').classList.remove('d-none');
+        var chartError = byId('chartError');
+        if (chartError) {
+            chartError.classList.remove('d-none');
+        }
         Array.prototype.forEach.call(document.querySelectorAll('.chart-box'), function (box) {
             box.classList.add('d-none');
         });
@@ -285,7 +262,6 @@
     }, 0));
     countUp('statCesit', beanCount());
     countUp('statOrtak', KURUMSAL_ORTAK);
-    countUp('statMemnuniyet', MEMNUNIYET[MEMNUNIYET.length - 1]);
     renderSector();
     renderLive();
 

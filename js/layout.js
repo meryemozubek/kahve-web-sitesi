@@ -1,5 +1,5 @@
 /**
- * Vespera Coffee Roasters - Ortak Navbar ve Footer
+ * M&U Coffee - Ortak Navbar ve Footer
  * Kullanım: <div id="site-header"></div> ve <div id="site-footer"></div>
  * Bu dosya jQuery/Bootstrap'ten sonra, js/main.js'ten ÖNCE yüklenmelidir.
  * fetch kullanılmaz; sayfa dosyadan (file://) açıldığında da çalışır.
@@ -15,22 +15,17 @@
 
     var MENU = [
         { label: 'Ana Sayfa', href: 'index.html' },
+        { label: 'Ürünlerimiz', href: 'menu.html' },
         { label: 'Hakkımızda', href: 'about.html' },
         { label: 'Misyon-Vizyon', href: 'about.html#misyon-vizyon' },
         {
-            label: 'Ürünlerimiz', children: [
-                { label: 'Çekirdek Kahveler', href: 'menu.html#cekirdek' },
-                { label: 'Demleme Ekipmanları', href: 'menu.html#ekipman' },
-                { label: 'Soğuk Demlemeler', href: 'menu.html#soguk' }
-            ]
-        },
-        {
-            label: 'Birimlerimiz', children: [
+            label: 'Birimlerimiz', href: 'service.html', children: [
                 { label: 'Kavurma Atölyesi', href: 'service.html#kavurma' },
                 { label: 'Barista Akademisi', href: 'service.html#akademi' },
                 { label: 'Toptan Satış', href: 'service.html#toptan' }
             ]
         },
+        { label: 'Duyurular', href: 'duyurular.html' },
         { label: 'İletişim', href: 'contact.html' }
     ];
 
@@ -38,17 +33,9 @@
         { label: 'Hizmetlerimiz', href: 'service.html' },
         { label: 'Menü', href: 'menu.html' },
         { label: 'Rezervasyon', href: 'reservation.html' },
-        { label: 'Müşteri Yorumları', href: 'testimonial.html' },
         { label: 'Duyurular', href: 'duyurular.html' },
         { label: 'İstatistikler', href: 'istatistik.html' },
         { label: 'Yönetim Paneli (Demo)', href: 'admin.html' }
-    ];
-
-    var SOCIAL = [
-        { label: 'Instagram: @vesperacoffee', href: 'https://www.instagram.com/vesperacoffee', icon: 'fab fa-instagram' },
-        // Font Awesome 5.10'da X logosu olmadığı için metin kullanılır
-        { label: 'X: @vesperacoffee', href: 'https://x.com/vesperacoffee', text: '𝕏' },
-        { label: 'LinkedIn: Vespera Coffee Roasters', href: 'https://www.linkedin.com/company/vespera-coffee-roasters', icon: 'fab fa-linkedin-in' }
     ];
 
     // "about.html" ve "about.html#misyon-vizyon" ayrı ayrı işaretlenir
@@ -70,9 +57,8 @@
                 (isActive(item.href) ? ' active' : '') + '">' + item.label + '</a>';
         }
 
-        var parentActive = item.children.some(function (child) {
-            return child.href.split('#')[0] === activePage;
-        });
+        var parentActive = isActive(item.href);
+        var dropdownId = item.href.split('.')[0] + '-alt-menu';
         var links = item.children.map(function (child) {
             var current = child.href === page + window.location.hash;
             return '<a href="' + child.href + '" class="dropdown-item' +
@@ -80,9 +66,12 @@
         }).join('');
 
         return '<div class="nav-item dropdown">' +
-            '<a href="#" class="nav-link dropdown-toggle' + (parentActive ? ' active' : '') +
-            '" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">' + item.label + '</a>' +
-            '<div class="dropdown-menu">' + links + '</div>' +
+            '<a href="' + item.href + '" class="nav-link d-inline-block pr-1' + (parentActive ? ' active' : '') +
+            '">' + item.label + '</a>' +
+            '<button type="button" class="nav-link dropdown-toggle d-inline-block border-0 bg-transparent pl-1" ' +
+            'data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-controls="' + dropdownId +
+            '" aria-label="' + item.label + ' alt menüsü"></button>' +
+            '<div class="dropdown-menu" id="' + dropdownId + '">' + links + '</div>' +
             '</div>';
     }
 
@@ -90,8 +79,8 @@
         return '<div class="container-fluid p-0 nav-bar" lang="tr">' +
             '<nav class="navbar navbar-expand-xl bg-none navbar-dark py-3">' +
             '<a href="index.html" class="navbar-brand px-xl-4 m-0">' +
-            '<span class="brand-name">VESPERA</span>' +
-            '<span class="brand-sub">COFFEE ROASTERS</span>' +
+            '<span class="brand-name">M&amp;U</span>' +
+            '<span class="brand-sub">COFFEE</span>' +
             '</a>' +
             '<button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse" ' +
             'aria-controls="navbarCollapse" aria-expanded="false" aria-label="Menüyü aç/kapat">' +
@@ -109,7 +98,7 @@
         var info = {
             adres: 'Yahyakaptan Mah. Şehit Ali İhsan Çakmak Sok. No:24, İzmit / Kocaeli',
             telefon: '+90 (262) 311 45 60',
-            email: 'merhaba@vesperacoffee.com.tr'
+            email: ''
         };
         try {
             var saved = JSON.parse(window.localStorage.getItem('kahve_sayfalar')) || {};
@@ -118,6 +107,9 @@
                     info[field] = saved[field];
                 }
             });
+            if (info.email === 'merhaba@vesperacoffee.com.tr') {
+                info.email = '';
+            }
         } catch (e) {
             return info;
         }
@@ -138,20 +130,15 @@
             return '<li class="mb-1"><a href="' + link.href + '">' + link.label + '</a></li>';
         }).join('');
 
-        var social = SOCIAL.map(function (s) {
-            return '<a class="btn btn-outline-light btn-lg-square social-link mr-2" href="' + s.href + '" ' +
-                'target="_blank" rel="noopener noreferrer" aria-label="' + s.label + '" title="' + s.label + '">' +
-                (s.icon ? '<i class="' + s.icon + '" aria-hidden="true"></i>' : '<span aria-hidden="true">' + s.text + '</span>') +
-                '</a>';
-        }).join('');
+        var email = info.email ? '<p class="m-0"><i class="fa fa-envelope mr-3" aria-hidden="true"></i>' +
+            '<a href="mailto:' + escapeHtml(info.email) + '">' + escapeHtml(info.email) + '</a></p>' : '';
 
         return '<footer class="container-fluid footer mt-5 pt-5 px-0" lang="tr">' +
             '<div class="row mx-0 px-sm-3 px-lg-5">' +
 
             '<div class="col-lg-4 col-md-6 mb-5">' +
-            '<div class="footer-brand mb-3">VESPERA</div>' +
-            '<p>Vespera Coffee Roasters, İzmit\'te nitelikli çekirdekleri küçük partiler hâlinde kavuran bir kahve kavurucusudur.</p>' +
-            '<div class="d-flex">' + social + '</div>' +
+            '<div class="footer-brand mb-3">M&amp;U Coffee</div>' +
+            '<p>M&amp;U Coffee, İzmit\'te nitelikli çekirdekleri küçük partiler hâlinde kavuran bir kahve kavurucusudur.</p>' +
             '</div>' +
 
             '<div class="col-lg-4 col-md-6 mb-5">' +
@@ -159,8 +146,7 @@
             '<p class="d-flex"><i class="fa fa-map-marker-alt mt-2 mr-3" aria-hidden="true"></i>' +
             '<span>' + escapeHtml(info.adres) + '</span></p>' +
             '<p><i class="fa fa-phone-alt mr-3" aria-hidden="true"></i><a href="tel:' + tel + '">' + escapeHtml(info.telefon) + '</a></p>' +
-            '<p class="m-0"><i class="fa fa-envelope mr-3" aria-hidden="true"></i>' +
-            '<a href="mailto:' + escapeHtml(info.email) + '">' + escapeHtml(info.email) + '</a></p>' +
+            email +
             '</div>' +
 
             '<div class="col-lg-4 col-md-12 mb-5">' +
@@ -170,9 +156,7 @@
 
             '</div>' +
             '<div class="footer-bottom text-center py-4 px-3">' +
-            '<p class="mb-1">&copy; ' + new Date().getFullYear() + ' Vespera Coffee Roasters. Tüm hakları saklıdır.</p>' +
-            '<p class="mb-2">Site Tasarımı: Meryem Özübek &amp; Umut Kahyaoğlu</p>' +
-            '<p class="m-0 footer-credit">Şablon: <a href="https://htmlcodex.com" target="_blank" rel="noopener noreferrer">HTML Codex</a></p>' +
+            '<p class="m-0">&copy; ' + new Date().getFullYear() + ' M&amp;U Coffee. Tüm hakları saklıdır.</p>' +
             '</div>' +
             '</footer>';
     }

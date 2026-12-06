@@ -1,0 +1,224 @@
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+main .btn:not(.back-to-top),
+#site-header .nav-link,
+#site-header .dropdown-item,
+.mu-text-link {
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .25em;
+    transition: text-decoration-color .28s ease, color .28s ease,
+        background-color .28s ease, border-color .28s ease;
+}
+
+main .btn:not(.back-to-top):is(:hover, :focus-visible),
+#site-header .nav-link:is(:hover, :focus-visible),
+#site-header .dropdown-item:is(:hover, :focus-visible),
+.mu-text-link:is(:hover, :focus-visible) {
+    text-decoration-line: underline;
+    text-decoration-color: currentColor;
+}
+
+.mu-home-header {
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: 100svh;
+    background: #2b211c;
+}
+
+.mu-home-header::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(27, 20, 17, .87), rgba(27, 20, 17, .48) 54%, transparent),
+        linear-gradient(rgba(27, 20, 17, .65), transparent 30%);
+    pointer-events: none;
+    content: "";
+}
+
+.mu-hero-copy {
+    position: relative;
+    z-index: 2;
+    padding: 9rem clamp(1.5rem, 5.4vw, 6rem) 5rem;
+}
+
+.mu-hero-copy h1 {
+    max-width: 12ch;
+    font-size: clamp(3rem, 5.35vw, 6.75rem);
+    line-height: 1.04;
+    margin-bottom: 1.4rem;
+}
+
+.mu-hero-description {
+    max-width: 29ch;
+    line-height: 1.7;
+    margin-bottom: 1.65rem;
+}
+
+.mu-hero-image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.mu-section-label {
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+
+.mu-home-section {
+    padding-top: clamp(3rem, 8vw, 6.5rem);
+    padding-bottom: clamp(3rem, 8vw, 6.5rem);
+}
+
+.mu-home-section h2 {
+    font-size: clamp(2.1rem, 3.8vw, 3.8rem);
+}
+
+.mu-home-band {
+    background: #f1e8dc;
+    border-block: 1px solid #e9dfd3;
+}
+
+.mu-story-image {
+    display: block;
+    width: 100%;
+    height: clamp(14rem, 30vw, 25rem);
+    object-fit: cover;
+}
+
+.mu-text-link {
+    display: inline-block;
+    color: #70432f;
+    font-weight: 600;
+}
+
+.mu-home [id] {
+    scroll-margin-top: 1.25rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .mu-home .mu-entering:not(:focus-within) {
+        animation: mu-enter .95s cubic-bezier(.19, 1, .22, 1) both;
+    }
+
+    @keyframes mu-enter {
+        from {
+            opacity: .32;
+            transform: translateY(1.35rem);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .mu-home-header {
+        min-height: 85svh;
+    }
+
+    .mu-hero-copy {
+        padding-top: 4rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .mu-home-header::after {
+        background: linear-gradient(90deg, rgba(27, 20, 17, .84), rgba(27, 20, 17, .39));
+    }
+
+    .mu-hero-copy {
+        padding: 3rem 1.5rem 2.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    main .btn:not(.back-to-top),
+    #site-header .nav-link,
+    #site-header .dropdown-item,
+    .mu-text-link {
+        transition: none;
+    }
+}
+
+.mu-page-heading {
+    padding: 7rem 1rem 3rem;
+}
+
+.mu-kart-gorseli {
+    height: 11rem;
+    object-fit: cover;
+}
+
+@media (min-width: 992px) {
+    #menu-onizleme > .col-lg-4 {
+        flex: 0 0 25%;
+        max-width: 25%;
+    }
+}
+
+.mu-slider-gorseli {
+    width: 100%;
+    height: 16rem;
+    object-fit: cover;
+}
+
+.mu-form-section {
+    max-width: 48rem;
+}
+
+.mu-duyuru-metni {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.mu-duyuru-detay-gorseli {
+    display: block;
+    width: 100%;
+    max-height: 22rem;
+    object-fit: cover;
+}
+
+.mu-sut-secenegi {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    margin: 0 1rem .35rem 0;
+    color: #514640;
+}
+
+.mu-sut-isareti {
+    display: grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: .85rem;
+    line-height: 1;
+}
+
+.mu-sut-secili {
+    color: #70432f;
+    font-weight: 700;
+}
+
+.mu-sut-secili .mu-sut-isareti {
+    color: #fff;
+    background-color: #70432f;
+    border-color: #70432f;
+}
